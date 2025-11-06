@@ -1,0 +1,590 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nestedScrollView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginTop="20dp"
+    android:padding="16dp"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- 姓名输入 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:boxBackgroundMode="outline">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="姓名 *"
+                android:importantForAutofill="yes" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 性别选择 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="性别："
+                android:textSize="16sp"
+                android:gravity="center_vertical"
+                android:layout_marginEnd="16dp" />
+
+            <RadioGroup
+                android:id="@+id/radioGroupGender"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/radioMale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="男"
+                    android:layout_marginEnd="16dp" />
+
+                <RadioButton
+                    android:id="@+id/radioFemale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="女"
+                    android:layout_marginEnd="16dp" />
+
+                <RadioButton
+                    android:id="@+id/radioUnknown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="请选择"
+                    android:checked="true" />
+
+            </RadioGroup>
+
+        </LinearLayout>
+
+        <!-- 手机号输入 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:boxBackgroundMode="outline">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="手机号 *（11位数字）"
+                android:inputType="phone"
+                android:importantForAutofill="yes" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 年龄输入 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:boxBackgroundMode="outline">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextAge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="年龄（选填）"
+                android:inputType="number" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 身份证输入 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:boxBackgroundMode="outline">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextIdCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="身份证号码（选填）"
+                android:inputType="number" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 地址输入 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:boxBackgroundMode="outline">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="家庭住址（选填）" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 紧急联系人 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <!-- 紧急联系人姓名 -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                app:boxBackgroundMode="outline">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextEmergencyContact"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="紧急联系人（选填）"
+                    android:maxLines="1" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- 紧急联系人手机号 -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                app:boxBackgroundMode="outline">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextEmergencyContactPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="紧急联系人手机号（选填）"
+                    android:inputType="phone"
+                    android:maxLines="1" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- 治疗方案 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:boxBackgroundMode="outline">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextMainDisease"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="治疗方案（选填）拔牙 补牙等"
+                android:inputType="textMultiLine"
+                android:minLines="1"
+                android:maxLines="3" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 牙位信息 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="8dp"
+            android:background="?attr/colorSurface"
+            android:padding="12dp"
+            android:backgroundTint="?attr/colorSurface">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="牙位信息"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"
+                android:textColor="#333333" />
+
+            <!-- 牙位输入 -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:boxBackgroundMode="outline">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextToothPositions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="牙位（如：16,26,36）用逗号分隔"
+                    android:maxLines="2" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- 治疗方式输入 -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:boxBackgroundMode="outline">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextToothTreatments"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="治疗方式（如：补牙,拔牙,根管治疗）用逗号分隔"
+                    android:maxLines="2" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- 牙位图参考 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="牙位参考：\n右上(1x) 左上(2x) 左下(3x) 右下(4x)\n示例：16=右上第6颗牙，36=左下第6颗牙"
+                android:textSize="12sp"
+                android:textColor="#666666"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- 牙X光图片区域 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="8dp"
+            android:background="?attr/colorSurface"
+            android:padding="12dp"
+            android:backgroundTint="?attr/colorSurface">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="牙X光图片"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"
+                android:textColor="#333333" />
+
+            <!-- X光图片显示 -->
+            <ImageView
+                android:id="@+id/imageXray"
+                android:layout_width="300dp"
+                android:layout_height="300dp"
+                android:layout_gravity="center_horizontal"
+                android:scaleType="centerInside"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackground"
+                android:layout_marginBottom="10dp"
+                android:contentDescription="牙X光图片" />
+            <!-- 确保没有 android:onClick 属性 -->
+
+            <!-- 添加/更换X光图片按钮 -->
+            <Button
+                android:id="@+id/btnChangeXray"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="添加牙X光图片"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp" />
+
+            <!-- 删除X光图片按钮 -->
+            <Button
+                android:id="@+id/btnDeleteXray"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="删除X光图片"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:visibility="gone"
+                android:layout_marginTop="8dp"
+                style="?android:attr/borderlessButtonStyle"
+                android:textColor="#ff4444" />
+
+        </LinearLayout>
+
+        <!-- 药物过敏史 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="8dp"
+            android:background="?attr/colorSurface"
+            android:padding="12dp"
+            android:backgroundTint="?attr/colorSurface">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="药物过敏史"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"
+                android:textColor="#333333" />
+
+            <!-- 药物过敏史单选组 -->
+            <RadioGroup
+                android:id="@+id/radioGroupAllergy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- 无过敏 -->
+                <RadioButton
+                    android:id="@+id/radioNoAllergy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="无"
+                    android:checked="true"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- 青霉素过敏 -->
+                <RadioButton
+                    android:id="@+id/radioPenicillinAllergy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="青霉素过敏"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- 麻醉药过敏 -->
+                <RadioButton
+                    android:id="@+id/radioAnestheticAllergy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="麻醉药过敏"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- 其他过敏药物 -->
+                <RadioButton
+                    android:id="@+id/radioOtherAllergy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="其他过敏药物"
+                    android:layout_marginBottom="8dp" />
+
+            </RadioGroup>
+
+            <!-- 其他过敏药物输入框 -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutOtherAllergy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"
+                app:boxBackgroundMode="outline">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextOtherAllergy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="请输入其他过敏药物"
+                    android:maxLines="2" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- 系统性疾病史 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="8dp"
+            android:background="?attr/colorSurface"
+            android:padding="12dp"
+            android:backgroundTint="?attr/colorSurface">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="系统性疾病史"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"
+                android:textColor="#333333" />
+
+            <!-- 系统性疾病史单选组 -->
+            <RadioGroup
+                android:id="@+id/radioGroupSystemicAllergy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- 无 -->
+                <RadioButton
+                    android:id="@+id/radioNoSystemicAllergy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="无"
+                    android:checked="true"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- 高血压 -->
+                <RadioButton
+                    android:id="@+id/radioHypertension"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="高血压"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- 糖尿病 -->
+                <RadioButton
+                    android:id="@+id/radioDiabetes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="糖尿病"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- 心脏病 -->
+                <RadioButton
+                    android:id="@+id/radioHeartDisease"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="心脏病"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- 肝炎 -->
+                <RadioButton
+                    android:id="@+id/radioHepatitis"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="肝炎"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- 其他 -->
+                <RadioButton
+                    android:id="@+id/radioOtherSystemicAllergy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="其他"
+                    android:layout_marginBottom="8dp" />
+
+            </RadioGroup>
+
+            <!-- 其他系统性疾病输入框 -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutOtherSystemicAllergy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"
+                app:boxBackgroundMode="outline">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTextOtherSystemicAllergy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="请输入其他系统性疾病"
+                    android:maxLines="2" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- 收费金额输入框 - 移动到系统性疾病史下面 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:boxBackgroundMode="outline">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextFeeAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="收费金额（选填）"
+                android:inputType="numberDecimal"
+                android:maxLines="1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 备注信息 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:boxBackgroundMode="outline">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextRemarks"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:hint="备注信息(选填):特殊注意事项等"
+                android:inputType="textMultiLine"
+                android:gravity="top"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 提示文本 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="* 表示必填项"
+            android:textSize="12sp"
+            android:textColor="#666"
+            android:layout_marginBottom="16dp" />
+
+        <!-- 两个按钮放在同一行 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <!-- 保存按钮 -->
+            <Button
+                android:id="@+id/buttonSave"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="保存"
+                android:textSize="16sp" />
+
+            <!-- 添加就诊记录按钮 -->
+            <Button
+                android:id="@+id/buttonAddMedicalRecord"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="就诊时间"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewMedicalRecords"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+
+        <!-- 添加底部空白，确保键盘弹出时有足够滚动空间 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="200dp" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>
